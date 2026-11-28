@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arceus Corp | Torneos Oficiales de Free Fire eSports</title>
+    <link rel="icon" type="image/png" href="static/arceus-logo.jpg">
+    
+<!-- Google Fonts: Orbitron (Títulos eSports), Rajdhani (Subtítulos/UI) e Inter (Lectura) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@700;800;900&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome para iconos gaming y redes sociales -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        arceus: {
+                            black: '#08080a',
+                            dark: '#0f0f13',
+                            card: '#14141a',
+                            gold: '#d4af37',
+                            goldLight: '#f5d061',
+                            goldDark: '#9e7f1b',
+                            crimson: '#e6192e',
+                            crimsonDark: '#990d1b'
+                        }
+                    },
+                    fontFamily: {
+                        orbitron: ['Orbitron', 'sans-serif'],
+                        rajdhani: ['Rajdhani', 'sans-serif'],
+                        inter: ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Estilos personalizados para efectos metálicos, glow y animaciones eSports -->
+    <style>
+        body {
+            background-color: #08080a;
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Degradado de texto dorado metálico fiel al logo */
+        .text-gold-metallic {
+            background: linear-gradient(180deg, #fff3b8 0%, #f5d061 35%, #d4af37 65%, #8a6914 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0px 2px 15px rgba(212, 175, 55, 0.25);
+        }
+
+        /* Botón dorado metálico con brillo */
+        .btn-gold {
+            background: linear-gradient(135deg, #f5d061 0%, #d4af37 50%, #aa851c 100%);
+            color: #08080a;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 800;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.35);
+        }
+
+        .btn-gold:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 30px rgba(245, 208, 97, 0.65);
+            filter: brightness(1.08);
+        }
+
+        /* Botón rojo rubí con glow */
+        .btn-crimson {
+            background: linear-gradient(135deg, #ff2a40 0%, #e6192e 50%, #9e0b1a 100%);
+            color: #ffffff;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 18px rgba(230, 25, 46, 0.4);
+        }
+
+        .btn-crimson:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 28px rgba(230, 25, 46, 0.75);
+        }
+
+        /* Fondo con malla táctica sutil */
+        .bg-tactical-grid {
+            background-size: 40px 40px;
+            background-image: 
+                linear-gradient(to right, rgba(212, 175, 55, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(212, 175, 55, 0.04) 1px, transparent 1px);
+        }
+
+        /* Borde brillante en tarjetas */
+        .card-esports {
+            background: linear-gradient(160deg, #16161e 0%, #0d0d12 100%);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            transition: all 0.35s ease;
+        }
+
+        .card-esports:hover {
+            border-color: rgba(245, 208, 97, 0.7);
+            box-shadow: 0 10px 30px -10px rgba(212, 175, 55, 0.25), 0 0 15px rgba(230, 25, 46, 0.15);
+            transform: translateY(-4px);
+        }
+
+        /* Resplandor de gema rubí (ojos/gemas del logo) */
+        .ruby-pulse {
+            animation: rubyGlow 2.5s infinite alternate;
+        }
+
+        @keyframes rubyGlow {
+            0% { box-shadow: 0 0 8px rgba(230, 25, 46, 0.5); }
+            100% { box-shadow: 0 0 22px rgba(230, 25, 46, 0.95); }
+        }
+
+        /* Flotación suave para el emblema */
+        .float-emblem {
+            animation: floatAnim 4.5s ease-in-out infinite;
+        }
+
+        @keyframes floatAnim {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Scrollbar personalizada */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #08080a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #d4af37;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #f5d061;
+        }
+    </style>
+</head>
+<body class="bg-arceus-black text-white antialiased selection:bg-arceus-gold selection:text-black">
+
+    <!-- =====================================================================
+         1. NAVBAR FIJA CON EMBLEMA Y NAVEGACIÓN
+    ====================================================================== -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-arceus-black/90 backdrop-blur-md border-b border-arceus-gold/25">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                
+                <!-- Logo / Emblema de Arceus Corp -->
+                <a href="#inicio" class="flex items-center gap-3 group">
+                    <div class="relative w-12 h-12 rounded-xl bg-black border border-arceus-gold/60 flex items-center justify-center overflow-hidden shadow-[0_0_15px_rgba(212,175,55,0.3)] group-hover:border-arceus-goldLight transition">
+                        <!-- Imagen principal con fallback automático al SVG estilizado -->
+                        <img src="static/arceus-logo.jpg" alt="Arceus Corp Logo" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <!-- Emblema SVG inspirado en Arceus Corp (se muestra si no está el archivo local) -->
+                        <svg style="display:none;" viewBox="0 0 100 100" class="w-10 h-10 p-1">
+                            <path d="M50 8 L62 28 L88 18 L70 46 L92 58 L64 64 L50 92 L36 64 L8 58 L30 46 L12 18 L38 28 Z" fill="none" stroke="#ffffff" stroke-width="4"/>
+                            <circle cx="50" cy="48" r="10" fill="#d4af37"/>
+                            <polygon points="44,44 50,48 44,52" fill="#e6192e"/>
+                            <polygon points="56,44 50,48 56,52" fill="#e6192e"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="font-orbitron font-black text-xl sm:text-2xl tracking-wider text-gold-metallic block leading-none">ARCEUS</span>
+                        <span class="font-rajdhani font-bold text-xs tracking-[0.35em] text-white/90 uppercase block mt-0.5">CORP • ESPORTS</span>
+                    </div>
+                </a>
+
+                <!-- Enlaces de navegación (Escritorio) -->
+                <nav class="hidden lg:flex items-center gap-8 font-rajdhani font-bold text-lg tracking-wide">
+                    <a href="#inicio" class="text-gray-300 hover:text-arceus-goldLight transition">INICIO</a>
+                    <a href="#corporacion" class="text-gray-300 hover:text-arceus-goldLight transition">CORPORACIÓN</a>
+                    <a href="#reglamento" class="text-gray-300 hover:text-arceus-goldLight transition">REGLAMENTO</a>
+                    <a href="https://chat.whatsapp.com/KV9NkYt02KoIFZflbo8nwQ?s=cl&p=a&iam=2" class="text-gray-300 hover:text-arceus-goldLight transition">INSCRIPCIÓN</a>
+                    <a href="https://chat.whatsapp.com/KV9NkYt02KoIFZflbo8nwQ?s=cl&p=a&iam=2" class="text-gray-300 hover:text-arceus-goldLight transition">CONTACTO</a>
+                </nav>
+
+                <!-- Botón CTA y Menú Móvil -->
+                <div class="flex items-center gap-3">
+                    <a href="https://chat.whatsapp.com/KV9NkYt02KoIFZflbo8nwQ?s=cl&p=a&iam=2" class="btn-gold px-4 sm:px-6 py-2.5 rounded-lg text-xs sm:text-sm tracking-wider uppercase flex items-center gap-2">
+                        <i class="fa-solid fa-fire-flame-curved text-arceus-crimson"></i>
+                        <span>Inscribir Escuadra</span>
+                    </a>
+                    
+                    <!-- Botón Hamburguesa Móvil -->
+                    <button id="mobile-menu-btn" aria-label="Abrir menú" class="lg:hidden p-2.5 rounded-lg bg-arceus-card border border-arceus-gold/30 text-arceus-goldLight hover:bg-arceus-gold/10">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menú Desplegable Móvil -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-arceus-dark border-b border-arceus-gold/30 px-4 pt-3 pb-6 space-y-3 font-rajdhani font-bold text-lg">
+            <a href="#inicio" class="mobile-link block py-2 px-3 rounded-lg hover:bg-arceus-gold/10 text-gray-200 hover:text-arceus-goldLight">INICIO</a>
+            <a href="#corporacion" class="mobile-link block py-2 px-3 rounded-lg hover:bg-arceus-gold/10 text-gray-200 hover:text-arceus-goldLight">CORPORACIÓN</a>
+            <a href="#reglamento" class="mobile-link block py-2 px-3 rounded-lg hover:bg-arceus-gold/10 text-gray-200 hover:text-arceus-goldLight">REGLAMENTO</a>
+            <a href="https://discord.gg/KybWvKQPzC" class="mobile-link block py-2 px-3 rounded-lg hover:bg-arceus-gold/10 text-gray-200 hover:text-arceus-goldLight">INSCRIPCIÓN</a>
+            <a href="#contacto" class="mobile-link block py-2 px-3 rounded-lg hover:bg-arceus-gold/10 text-gray-200 hover:text-arceus-goldLight">CONTACTO</a>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         2. HERO SECTION ÉPICA
+    ====================================================================== -->
+    <section id="inicio" class="relative pt-28 pb-20 lg:pt-36 lg:pb-28 bg-tactical-grid overflow-hidden">
+        <!-- Luces ambientales de fondo (Dorado y Carmesí) -->
+        <div class="absolute top-20 left-1/4 w-96 h-96 bg-arceus-gold/10 rounded-full blur-[120px] pointer-events-none"></div>
+        <div class="absolute bottom-10 right-1/4 w-96 h-96 bg-arceus-crimson/15 rounded-full blur-[130px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Columna Izquierda: Copy Principal y Estadísticas -->
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-arceus-card border border-arceus-gold/40 mb-6">
+                        <span class="w-2.5 h-2.5 rounded-full bg-arceus-crimson ruby-pulse"></span>
+                        <span class="font-rajdhani font-bold text-sm tracking-widest uppercase text-arceus-goldLight">
+                            Temporada Competitiva 2026 • Inscripciones Abiertas
+                        </span>
+                    </div>
+
+                    <h1 class="font-orbitron font-black text-4xl sm:text-5xl lg:text-6xl leading-tight tracking-tight mb-6">
+                        DOMINA LA ARENA DE <br>
+                        <span class="text-gold-metallic">FREE FIRE</span>
+                    </h1>
+
+                    <p class="text-gray-300 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 mb-8 leading-relaxed">
+                        Bienvenido a <strong class="text-white">Arceus Corp</strong>, la organización élite de eSports donde las mejores escuadras y jugadores compiten por la gloria, premios en efectivo, diamantes y el reconocimiento supremo en Bermudas y Purgatorio.
+                    </p>
+
+                    <!-- Botones de Acción -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 mb-12">
+                        <a href="https://chat.whatsapp.com/KV9NkYt02KoIFZflbo8nwQ?s=cl&p=a&iam=2" class="btn-gold w-full sm:w-auto px-8 py-4 rounded-xl text-sm tracking-wider uppercase text-center flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-fire-flame-curved text-arceus-crimson"></i>
+                            Pre-Inscribir Escuadra
+                        </a>
+                        <a href="#reglamento" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-arceus-card hover:bg-white/10 border border-arceus-gold/40 font-orbitron font-bold text-sm tracking-wider uppercase text-white transition text-center flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-gavel text-arceus-gold"></i>
+                            Leer Reglamento
+                        </a>
+                    </div>
+
+                    <!-- Estadísticas Rápidas en Vivo -->
+                    <div class="grid grid-cols-3 gap-4 sm:gap-6 pt-6 border-t border-white/10">
+                        <div class="bg-arceus-card/80 p-4 rounded-xl border border-arceus-gold/20">
+                            <div class="font-orbitron font-black text-2xl sm:text-3xl text-gold-metallic">+0</div>
+                            <div class="font-rajdhani font-semibold text-xs sm:text-sm text-gray-400 uppercase tracking-wider mt-1">Torneos Realizados</div>
+                        </div>
+                        <div class="bg-arceus-card/80 p-4 rounded-xl border border-arceus-gold/20">
+                            <div class="font-orbitron font-black text-2xl sm:text-3xl text-white">$0<span class="text-arceus-crimson text-lg">+</span></div>
+                            <div class="font-rajdhani font-semibold text-xs sm:text-sm text-gray-400 uppercase tracking-wider mt-1">Premios Entregados</div>
+                        </div>
+                        <div class="bg-arceus-card/80 p-4 rounded-xl border border-arceus-gold/20">
+                            <div class="font-orbitron font-black text-2xl sm:text-3xl text-gold-metallic">+0</div>
+                            <div class="font-rajdhani font-semibold text-xs sm:text-sm text-gray-400 uppercase tracking-wider mt-1">Escuadras Activas</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Columna Derecha: Showcase del Logo Oficial de Arceus Corp -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative w-full max-w-md float-emblem">
+                        <!-- Aro exterior brillante -->
+                        <div class="absolute -inset-1 bg-gradient-to-tr from-arceus-gold via-arceus-crimson to-arceus-goldLight rounded-3xl blur-md opacity-60"></div>
+                        
+                        <!-- Contenedor del Logo -->
+                        <div class="relative bg-black rounded-3xl p-6 sm:p-8 border-2 border-arceus-gold/60 shadow-2xl flex flex-col items-center">
+                            <!-- Imagen directa de image_6cbdc7.jpg / logo.png con fallback SVG de alta calidad -->
+                            <img src="static/arceus-logo.jpg" 
+                                 onerror="this.onerror=null; this.src='logo.png'; this.onerror=function(){this.style.display='none'; document.getElementById('hero-svg-fallback').style.display='flex';};" 
+                                 alt="Emblema Oficial Arceus Corp" 
+                                 class="w-full h-auto max-h-80 object-contain rounded-2xl">
+
+                            <!-- Representación Vectorial Estilizada (Fallback si no está la imagen local) -->
+                            <div id="hero-svg-fallback" style="display:none;" class="flex-col items-center justify-center py-6">
+                                <svg viewBox="0 0 300 260" class="w-64 h-56 drop-shadow-[0_0_15px_rgba(212,175,55,0.4)]">
+                                    <!-- Silueta mítica estilizada blanca y dorada -->
+                                    <path d="M150 15 C175 45, 215 35, 245 20 C225 65, 195 85, 175 95 L235 120 L185 135 L210 185 L150 155 L90 185 L115 135 L65 120 L125 95 C105 85, 75 65, 55 20 C85 35, 125 45, 150 15 Z" fill="#ffffff" stroke="#d4af37" stroke-width="3"/>
+                                    <!-- Aro dorado -->
+                                    <ellipse cx="150" cy="115" rx="75" ry="32" fill="none" stroke="#f5d061" stroke-width="7"/>
+                                    <!-- Gemas Carmesí -->
+                                    <polygon points="150,75 158,85 150,95 142,85" fill="#e6192e"/>
+                                    <polygon points="82,115 92,121 82,127 72,121" fill="#e6192e"/>
+                                    <polygon points="218,115 228,121 218,127 208,121" fill="#e6192e"/>
+                                    <polygon points="150,138 158,148 150,158 142,148" fill="#e6192e"/>
+                                    <!-- Tipografía Emblema -->
+                                    <text x="150" y="218" text-anchor="middle" fill="#f5d061" font-family="Orbitron, sans-serif" font-weight="900" font-size="34" letter-spacing="3">ARCEUS</text>
+                                    <text x="150" y="245" text-anchor="middle" fill="#ffffff" font-family="Rajdhani, sans-serif" font-weight="700" font-size="18" letter-spacing="10">CORP</text>
+                                </svg>
+                            </div>
+
+                            <!-- Etiqueta inferior del emblema -->
+                            <div class="mt-4 w-full pt-4 border-t border-arceus-gold/25 flex items-center justify-between text-xs font-rajdhani font-bold uppercase tracking-widest text-gray-400">
+                                <span><i class="fa-solid fa-shield-halved text-arceus-gold mr-1.5"></i>LIGA VERIFICADA</span>
+                                <span class="text-arceus-crimson"><i class="fa-solid fa-circle text-[8px] mr-1.5 animate-ping"></i>SALAS EN VIVO</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         3. SOBRE ARCEUS CORP / CARACTERÍSTICAS DE LA CORPORACIÓN
+    ====================================================================== -->
+    <section id="corporacion" class="py-20 bg-arceus-dark border-t border-b border-arceus-gold/15">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="font-rajdhani font-bold text-arceus-gold tracking-widest uppercase text-sm block mb-2">
+                    <i class="fa-solid fa-shield-halved mr-1"></i> Identidad Competitiva
+                </span>
+                <h2 class="font-orbitron font-black text-3xl sm:text-4xl text-white">
+                    ¿POR QUÉ COMPETIR EN <span class="text-gold-metallic">ARCEUS CORP</span>?
+                </h2>
+                <p class="text-gray-400 mt-3 text-sm sm:text-base">
+                    Estándares profesionales diseñados para llevar la escena competitiva de Free Fire al más alto nivel de organización y transparencia.
+                </p>
+            </div>
+
+            <!-- Grid de 4 Características Principales -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                <!-- Característica 1 -->
+                <div class="card-esports rounded-2xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-arceus-gold/15 border border-arceus-gold/40 text-arceus-goldLight flex items-center justify-center text-xl mb-5">
+                            <i class="fa-solid fa-crosshairs"></i>
+                        </div>
+                        <h3 class="font-orbitron font-bold text-lg text-white mb-2">Salas Personalizadas</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed">
+                            Configuración competitiva oficial sin atributos de armas, zonas balanceadas y supervisión directa de jueces en cada partida.
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-3 border-t border-white/5 text-xs font-rajdhani font-bold uppercase tracking-wider text-arceus-gold">
+                        Formato Battle Royale y 4v4
+                    </div>
+                </div>
+
+                <!-- Característica 2 -->
+                <div class="card-esports rounded-2xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-arceus-crimson/20 border border-arceus-crimson/50 text-arceus-crimson flex items-center justify-center text-xl mb-5">
+                            <i class="fa-solid fa-tower-broadcast"></i>
+                        </div>
+                        <h3 class="font-orbitron font-bold text-lg text-white mb-2">Transmisión en Vivo</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed">
+                            Cobertura con comentaristas en tiempo real, cámara de espectador profesional y tablas de resultados actualizadas al instante.
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-3 border-t border-white/5 text-xs font-rajdhani font-bold uppercase tracking-wider text-arceus-crimson">
+                        Cobertura Oficial en Directo
+                    </div>
+                </div>
+
+                <!-- Característica 3 -->
+                <div class="card-esports rounded-2xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-arceus-gold/15 border border-arceus-gold/40 text-arceus-goldLight flex items-center justify-center text-xl mb-5">
+                            <i class="fa-solid fa-bolt"></i>
+                        </div>
+                        <h3 class="font-orbitron font-bold text-lg text-white mb-2">Pagos y Premios Rápidos</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed">
+                            Entrega garantizada de premios en efectivo y recargas directas de diamantes por ID en menos de 24 horas tras finalizar la final.
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-3 border-t border-white/5 text-xs font-rajdhani font-bold uppercase tracking-wider text-arceus-gold">
+                        100% Verificado y Seguro
+                    </div>
+                </div>
+
+                <!-- Característica 4 -->
+                <div class="card-esports rounded-2xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-arceus-crimson/20 border border-arceus-crimson/50 text-arceus-crimson flex items-center justify-center text-xl mb-5">
+                            <i class="fa-solid fa-user-shield"></i>
+                        </div>
+                        <h3 class="font-orbitron font-bold text-lg text-white mb-2">Sistema Anti-Hack</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed">
+                            Revisión estricta de cuentas, verificación de UIDs y tolerancia cero ante archivos modificados, regedit o emuladores no autorizados.
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-3 border-t border-white/5 text-xs font-rajdhani font-bold uppercase tracking-wider text-arceus-crimson">
+                        Juego Limpio Garantizado
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         4. REGLAMENTO OFICIAL (ACORDEÓN INTERACTIVO)
+    ====================================================================== -->
+    <section id="reglamento" class="py-20 bg-arceus-black bg-tactical-grid">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center mb-12">
+                <span class="font-rajdhani font-bold text-arceus-crimson tracking-widest uppercase text-sm block mb-2">
+                    <i class="fa-solid fa-gavel mr-1"></i> Normativa Competitiva
+                </span>
+                <h2 class="font-orbitron font-black text-3xl sm:text-4xl text-white">
+                    REGLAMENTO <span class="text-gold-metallic">OFICIAL</span>
+                </h2>
+                <p class="text-gray-400 mt-3 text-sm sm:text-base">
+                    El cumplimiento estricto de estas normas garantiza torneos justos y transparentes en Arceus Corp.
+                </p>
+            </div>
+
+            <!-- Contenedor del Acordeón -->
+            <div class="space-y-4" id="rules-accordion">
+                
+                <!-- Regla 1 -->
+                <div class="card-esports rounded-xl overflow-hidden">
+                    <button type="button" class="accordion-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-orbitron font-bold text-base sm:text-lg text-white hover:text-arceus-goldLight transition">
+                        <span class="flex items-center gap-3">
+                            <span class="w-8 h-8 rounded-lg bg-arceus-gold/15 border border-arceus-gold/40 text-arceus-gold flex items-center justify-center text-sm">01</span>
+                            Sistema de Puntuación Oficial
+                        </span>
+                        <i class="fa-solid fa-chevron-down text-arceus-gold transition-transform duration-300"></i>
+                    </button>
+                    <div class="accordion-content hidden px-6 pb-6 pt-2 text-gray-300 text-sm sm:text-base border-t border-white/5 space-y-2">
+                        <p>En modalidad <strong>Battle Royale</strong>, los puntos se calculan eliminaciones x Posiciones:</p>
+                        <ul class="grid grid-cols-2 sm:grid-cols-3 gap-2 pt-2 font-rajdhani font-semibold text-base">
+                            <li class="bg-black/50 px-3 py-1.5 rounded border border-arceus-gold/20 text-arceus-goldLight">1° Booyah: x2 pts</li>
+                            <li class="bg-black/50 px-3 py-1.5 rounded border border-white/10">2° Puesto: x1.5 pts</li>
+                            <li class="bg-black/50 px-3 py-1.5 rounded border border-white/10">3° Puesto: x1.25 pts</li>
+                            <li class="bg-black/50 px-3 py-1.5 rounded border border-arceus-crimson/30 text-arceus-crimson">Cada Kill: +1 pt</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Regla 2 -->
+                <div class="card-esports rounded-xl overflow-hidden">
+                    <button type="button" class="accordion-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-orbitron font-bold text-base sm:text-lg text-white hover:text-arceus-goldLight transition">
+                        <span class="flex items-center gap-3">
+                            <span class="w-8 h-8 rounded-lg bg-arceus-crimson/20 border border-arceus-crimson/50 text-arceus-crimson flex items-center justify-center text-sm">02</span>
+                            Política Anti-Hack y Fair Play
+                        </span>
+                        <i class="fa-solid fa-chevron-down text-arceus-gold transition-transform duration-300"></i>
+                    </button>
+                    <div class="accordion-content hidden px-6 pb-6 pt-2 text-gray-300 text-sm sm:text-base border-t border-white/5 space-y-2">
+                        <p>Queda estrictamente prohibido el uso de archivos modificados (regedit, paneles, antenas, auto-apuntado), emuladores en torneos exclusivos de móvil o aprovechamiento de bugs del mapa.</p>
+                        <p class="text-arceus-crimson font-semibold"><i class="fa-solid fa-triangle-exclamation mr-1"></i> Sanción: Descalificación inmediata de toda la escuadra, pérdida de premios y veto permanente de los eventos de Arceus Corp.</p>
+                    </div>
+                </div>
+
+                <!-- Regla 3 -->
+                <div class="card-esports rounded-xl overflow-hidden">
+                    <button type="button" class="accordion-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-orbitron font-bold text-base sm:text-lg text-white hover:text-arceus-goldLight transition">
+                        <span class="flex items-center gap-3">
+                            <span class="w-8 h-8 rounded-lg bg-arceus-gold/15 border border-arceus-gold/40 text-arceus-gold flex items-center justify-center text-sm">03</span>
+                            Horarios, Salas y Tolerancia
+                        </span>
+                        <i class="fa-solid fa-chevron-down text-arceus-gold transition-transform duration-300"></i>
+                    </button>
+                    <div class="accordion-content hidden px-6 pb-6 pt-2 text-gray-300 text-sm sm:text-base border-t border-white/5 space-y-2">
+                        <p>El ID y contraseña de la sala privada se enviarán al grupo oficial de WhatsApp/Discord de capitanes <strong>15 minutos antes</strong> del inicio.</p>
+                        <p>Existe una tolerancia máxima de <strong>5 minutos</strong> después de la hora pactada. Si un equipo no está completo en su slot asignado, la sala iniciará con los jugadores presentes.</p>
+                    </div>
+                </div>
+
+                <!-- Regla 4 -->
+                <div class="card-esports rounded-xl overflow-hidden">
+                    <button type="button" class="accordion-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-orbitron font-bold text-base sm:text-lg text-white hover:text-arceus-goldLight transition">
+                        <span class="flex items-center gap-3">
+                            <span class="w-8 h-8 rounded-lg bg-arceus-gold/15 border border-arceus-gold/40 text-arceus-gold flex items-center justify-center text-sm">04</span>
+                            Entrega de Premios y Diamantes
+                        </span>
+                        <i class="fa-solid fa-chevron-down text-arceus-gold transition-transform duration-300"></i>
+                    </button>
+                    <div class="accordion-content hidden px-6 pb-6 pt-2 text-gray-300 text-sm sm:text-base border-t border-white/5 space-y-2">
+                        <p>Una vez finalizada la última partida y verificadas las tablas por los jueces de Arceus Corp, los premios en efectivo (PayPal, transferencia o billeteras locales) y recargas de diamantes por ID se entregan en un plazo máximo de <strong>24 horas</strong> directamente al capitán registrado.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- =====================================================================
+         7. FOOTER CORPORATIVO DE ARCEUS CORP
+    ====================================================================== -->
+    <footer class="bg-[#050507] border-t border-arceus-gold/25 pt-16 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+                
+                <!-- Marca y Descripción -->
+                <div class="md:col-span-5 space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-lg bg-black border border-arceus-gold flex items-center justify-center overflow-hidden">
+                            <img src="static/arceus-logo.jpg" alt="Arceus Corp" class="w-full h-full object-cover" onerror="this.style.display='none';">
+                        </div>
+                        <span class="font-orbitron font-black text-2xl text-gold-metallic tracking-wider">ARCEUS CORP</span>
+                    </div>
+                    <p class="text-gray-400 text-sm leading-relaxed max-w-md">
+                        Organización profesional dedicada al impulso del escenario competitivo de Free Fire. Creando torneos de alto nivel con integridad, transparencia y pasión por los eSports.
+                    </p>
+                </div>
+
+                <!-- Enlaces Rápidos -->
+                <div class="md:col-span-3 space-y-3">
+                    <h4 class="font-orbitron font-bold text-sm uppercase tracking-wider text-white">Navegación</h4>
+                    <ul class="space-y-2 text-sm text-gray-400 font-medium">
+                        <li><a href="#inicio" class="hover:text-arceus-goldLight transition">Inicio</a></li>
+                        <li><a href="#torneos" class="hover:text-arceus-goldLight transition">Próximos Torneos</a></li>
+                        <li><a href="#ranking" class="hover:text-arceus-goldLight transition">Tabla de Posiciones</a></li>
+                        <li><a href="#reglamento" class="hover:text-arceus-goldLight transition">Reglamento Oficial</a></li>
+                        <li><a href="https://chat.whatsapp.com/KV9NkYt02KoIFZflbo8nwQ?s=cl&p=a&iam=2" class="hover:text-arceus-goldLight transition">Inscribir Escuadra</a></li>
+                    </ul>
+                </div>
+
+                <!-- Comunidad y Redes Sociales -->
+                <div class="md:col-span-4 space-y-4">
+                    <h4 class="font-orbitron font-bold text-sm uppercase tracking-wider text-white">Únete a la Comunidad</h4>
+                    <p class="text-gray-400 text-sm">Recibe avisos de salas privadas, transmisiones en vivo y resultados al instante.</p>
+                    <div class="flex items-center gap-3 pt-1">
+                        <a href="https://discord.gg/KybWvKQPzC" aria-label="Discord" class="w-11 h-11 rounded-xl bg-arceus-card border border-arceus-gold/30 hover:border-arceus-goldLight hover:bg-arceus-gold hover:text-black flex items-center justify-center text-lg transition">
+                            <i class="fa-brands fa-discord"></i>
+                        </a>
+                        <a href="https://chat.whatsapp.com/KV9NkYt02KoIFZflbo8nwQ?s=cl&p=a&iam=2" aria-label="WhatsApp" class="w-11 h-11 rounded-xl bg-arceus-card border border-arceus-gold/30 hover:border-arceus-goldLight hover:bg-arceus-gold hover:text-black flex items-center justify-center text-lg transition">
+                            <i class="fa-brands fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Derechos Reservados -->
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500">
+                <p>&copy; 2026 <strong class="text-gray-300">Arceus Corp</strong>. Todos los derechos reservados.</p>
+                <p class="text-center sm:text-right">Arceus Corp es una organización independiente y no está afiliada ni patrocinada por Garena Free Fire.</p>
+            </div>
+        </div>
+    </footer>
+
+            <!-- Derechos Reservados -->
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500">
+                <p>&copy; 2026 <strong class="text-gray-300">Arceus Corp</strong>. Todos los derechos reservados.</p>
+                <p class="text-center sm:text-right">Arceus Corp es una organización independiente y no está afiliada ni patrocinada por Garena Free Fire.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         JAVASCRIPT PURO: MENÚ MÓVIL, ACORDEÓN DE REGLAMENTO Y TICKET DE REGISTRO
+    ====================================================================== -->
+
+    <script>
+function unirseWhatsApp() {
+    window.location.href = "https://chat.whatsapp.com/TU_CODIGO_DE_INVITACION";
+}
+</script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // -----------------------------------------------------------------
+            // 1. MENÚ MÓVIL RESPONSIVO
+            // -----------------------------------------------------------------
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileLinks = document.querySelectorAll('.mobile-link');
+
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+
+            // -----------------------------------------------------------------
+            // 2. ACORDEÓN INTERACTIVO DEL REGLAMENTO
+            // -----------------------------------------------------------------
+            const accordionTriggers = document.querySelectorAll('.accordion-trigger');
+
+            accordionTriggers.forEach(trigger => {
+                trigger.addEventListener('click', () => {
+                    const content = trigger.nextElementSibling;
+                    const icon = trigger.querySelector('i');
+                    const isOpen = !content.classList.contains('hidden');
+
+                    // Cerrar todos los demás
+                    document.querySelectorAll('.accordion-content').forEach(c => c.classList.add('hidden'));
+                    document.querySelectorAll('.accordion-trigger i').forEach(i => i.classList.remove('rotate-180'));
+
+                    if (!isOpen) {
+                        content.classList.remove('hidden');
+                        icon.classList.add('rotate-180');
+                    }
+                });
+            });
+
+            // -----------------------------------------------------------------
+            // 3. VALIDACIÓN DE FORMULARIO Y GENERACIÓN DE PASE DE REGISTRO
+            // -----------------------------------------------------------------
+            const regForm = document.getElementById('registration-form');
+            const formAlert = document.getElementById('form-alert');
+            const formAlertText = document.getElementById('form-alert-text');
+            const ticketContainer = document.getElementById('ticket-container');
+
+            function showAlert(message) {
+                formAlertText.textContent = message;
+                formAlert.classList.remove('hidden');
+                formAlert.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+
+            regForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                formAlert.classList.add('hidden');
+
+                // Captura de valores
+                const clanName = document.getElementById('clan-name').value.trim();
+                const clanTag = document.getElementById('clan-tag').value.trim().toUpperCase();
+                const modality = document.getElementById('modality-select').value;
+                const captainNick = document.getElementById('captain-nick').value.trim();
+                const captainId = document.getElementById('captain-id').value.trim();
+                const captainContact = document.getElementById('captain-contact').value.trim();
+                const player2 = document.getElementById('player-2').value.trim();
+                const player3 = document.getElementById('player-3').value.trim();
+                const player4 = document.getElementById('player-4').value.trim();
+                const playerSub = document.getElementById('player-sub').value.trim();
+                const acceptRules = document.getElementById('accept-rules').checked;
+
+                // Validaciones
+                if (!clanName || !clanTag || !captainNick || !captainId || !captainContact) {
+                    showAlert('Por favor completa todos los campos obligatorios marcados con (*).');
+                    return;
+                }
+
+                if (!/^\d+$/.test(captainId)) {
+                    showAlert('El ID de jugador (UID) del capitán debe contener únicamente números.');
+                    return;
+                }
+
+                if (!acceptRules) {
+                    showAlert('Debes aceptar el Reglamento Oficial de Arceus Corp para continuar.');
+                    return;
+                }
+
+                // Generar código único de registro
+                const randomCode = Math.floor(1000 + Math.random() * 9000);
+                const ticketCode = `ARC-2026-${randomCode}`;
+
+                // Rellenar datos del Ticket
+                document.getElementById('ticket-code').textContent = ticketCode;
+                document.getElementById('ticket-clan').textContent = `[${clanTag}] ${clanName}`;
+                document.getElementById('ticket-modality').textContent = modality;
+                document.getElementById('ticket-captain').textContent = `${captainNick} (ID: ${captainId})`;
+                document.getElementById('ticket-contact').textContent = captainContact;
+
+                // Construir lista de roster
+                const rosterList = document.getElementById('ticket-roster');
+                rosterList.innerHTML = `
+                    <li><i class="fa-solid fa-crown text-arceus-gold mr-2"></i><strong>Capitán:</strong> ${captainNick} (${captainId})</li>
+                    ${player2 ? `<li><i class="fa-solid fa-user text-gray-400 mr-2"></i><strong>Titular 2:</strong> ${player2}</li>` : ''}
+                    ${player3 ? `<li><i class="fa-solid fa-user text-gray-400 mr-2"></i><strong>Titular 3:</strong> ${player3}</li>` : ''}
+                    ${player4 ? `<li><i class="fa-solid fa-user text-gray-400 mr-2"></i><strong>Titular 4:</strong> ${player4}</li>` : ''}
+                    ${playerSub ? `<li><i class="fa-solid fa-user-plus text-arceus-crimson mr-2"></i><strong>Suplente:</strong> ${playerSub}</li>` : ''}
+                `;
+
+                // Ocultar formulario y mostrar Ticket generado
+                regForm.classList.add('hidden');
+                ticketContainer.classList.remove('hidden');
+                ticketContainer.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            });
+
+            // Botón para copiar los datos del Pase al portapapeles
+            const copyTicketBtn = document.getElementById('copy-ticket-btn');
+            const copyBtnText = document.getElementById('copy-btn-text');
+
+            copyTicketBtn.addEventListener('click', () => {
+                const code = document.getElementById('ticket-code').textContent;
+                const clan = document.getElementById('ticket-clan').textContent;
+                const mod = document.getElementById('ticket-modality').textContent;
+                const cap = document.getElementById('ticket-captain').textContent;
+
+                const summary = `🔥 PASE OFICIAL ARCEUS CORP 🔥\nCódigo: ${code}\nEscuadra: ${clan}\nModalidad: ${mod}\nCapitán: ${cap}`;
+
+                const tempInput = document.createElement('textarea');
+                tempInput.value = summary;
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                document.execCommand('copy');
+                document.body.removeChild(tempInput);
+
+                copyBtnText.textContent = '¡Pase Copiado!';
+                setTimeout(() => {
+                    copyBtnText.textContent = 'Copiar Pase';
+                }, 2500);
+            });
+
+            // Botón para registrar otra escuadra
+            document.getElementById('new-reg-btn').addEventListener('click', () => {
+                regForm.reset();
+                ticketContainer.classList.add('hidden');
+                regForm.classList.remove('hidden');
+            });
+
+        });
+    </script>
+</body>
+</html>
